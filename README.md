@@ -1,11 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-## Contributors
+<div align="center">
 
-- [@SushiUchihah](https://github.com/SushiUchihah) – Creator and lead developer
-- [@tunlina67-wq](https://github.com/tunlina67-wq) – [your role, e.g. UI/UX design, frontend, testing]
-## Getting Started
+# 🎌 MoodAnime
 
-First, run the development server:
+### Find anime that matches your soul.
+
+Tell MoodAnime how you're feeling, and it shows anime that fit your mood.
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+
+<img src="screenshots/01-home.png" alt="MoodAnime home page" width="90%">
+
+</div>
+
+---
+
+## 📖 About
+
+Choosing what to watch next is hard. **MoodAnime** makes it easier by starting with a simple question: **"How are you feeling today?"**
+
+Pick a mood such as *Hype*, *Sad*, or *Romance*, and the site filters its anime collection to match. Users can also keep their own watch list, read about characters, and discover other fans.
+
+---
+
+## ✨ Features
+
+- 🎭 **Mood-based browsing:** Hype, Happy, Sad, Competitive, Horror, Romance, Mystery, and Epic
+- 🔍 **Search:** find any anime by name
+- 🔥 **What's Hot Today:** a pop-up with trending anime and their ratings
+- 📝 **Personal watch list:** mark anime as *Watching*, *Completed*, *Plan to Watch*, or *Paused*
+- 📺 **Anime detail pages:** rating, synopsis, tags, trailer link, and character profiles
+- 👥 **Community:** find other users on the site ("Mooders") and view their profiles
+- ➕ **Add, edit and delete anime** for logged-in users
+- 🛠️ **Admin area** for managing the site
+- 🔐 **Register and login** with a show/hide password option
+
+---
+
+## 📸 Screenshots
+
+### Browse by mood
+Choose how you feel and the list updates. You can also search by name.
+
+<img src="screenshots/02-browse-moods.png" alt="Browse anime by mood" width="100%">
+
+### What's Hot Today
+A pop-up shows trending anime with their ratings.
+
+<img src="screenshots/03-whats-hot.png" alt="What's Hot Today pop-up" width="100%">
+
+### Anime details
+Rating, watch-list buttons, tags, trailer, and characters on one page.
+
+<img src="screenshots/04-anime-details.png" alt="Anime detail page" width="100%">
+
+### Login
+<img src="screenshots/05-login.png" alt="Login page" width="100%">
+
+---
+
+## 🛠️ Tech Stack
+
+| Area | Technology |
+|------|------------|
+| Framework | [Next.js](https://nextjs.org/) |
+| Language | JavaScript |
+| UI | React |
+
+<!-- Add anything else you used, for example your database, authentication, or the API the anime data comes from. -->
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (version 18 or newer)
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+
+# 2. Go into the project folder
+cd YOUR-REPO-NAME
+
+# 3. Install dependencies
+npm install
+```
+
+<!-- If the project needs environment variables (such as a database URL), explain them here. -->
+
+### Run the development server
 
 ```bash
 npm run dev
@@ -17,23 +105,21 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `app/page.js`. The page updates automatically as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 👥 Team
 
-To learn more about Next.js, take a look at the following resources:
+Built as a university Web Programming project.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Your Name** — your role (for example frontend, backend, database)
+- **Teammate Name** — their role
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📄 License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project was made for educational purposes. Anime titles, posters, and character names belong to their respective owners.
