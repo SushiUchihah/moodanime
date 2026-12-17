@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { useRouter } from "next/navigation";
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 
 
 export default function Page() {
@@ -62,7 +63,7 @@ export default function Page() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button onClick={() => setQuery(search)}>🔎</button>
+        <button onClick={() => setQuery(search)}><Icon name="search" size={16} title="Search" /></button>
         <button onClick={() => { setSearch(""); setQuery(""); }}>Reset</button>
       </div>
 

@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Icon from '@/components/Icon'
 
 export default function Home() {
   const router = useRouter();
@@ -174,11 +175,11 @@ export default function Home() {
           <div className="logo-text">MOOD<br/>ANIME</div>
           <p className="tagline">Find anime that matches your soul</p>
           <button className="cta-btn" onClick={() => router.push('/anime')}>
-            FIND YOUR ANIME →
+            FIND YOUR ANIME<Icon name="arrow-right" size={18} style={{marginLeft: 8}} />
           </button>
           <div className="mood-pills">
-            {['💪 HYPE', '😄 HAPPY', '😢 SAD', '⚡ COMPETITIVE', '🎬 ALL'].map(m => (
-              <div key={m} className="pill">{m}</div>
+            {[['zap', 'HYPE'], ['smile', 'HAPPY'], ['frown', 'SAD'], ['trophy', 'COMPETITIVE'], ['grid', 'ALL']].map(([icon, label]) => (
+              <div key={label} className="pill"><Icon name={icon} size={16} spaced />{label}</div>
             ))}
           </div>
         </div>

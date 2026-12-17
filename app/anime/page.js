@@ -6,6 +6,7 @@
 "use client"
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 
 export default function Page() {
   const [anime, setAnime] = useState([]);
@@ -98,22 +99,22 @@ export default function Page() {
         <div className="mood-section">
         <h2>How are you feeling today?</h2>
         <div className="mood-buttons">
-            <button className={`mood-btn ${mood === 'All' ? 'active' : ''}`} onClick={() => filterMood("All")}>🎬<span>All</span></button>
-            <button className={`mood-btn ${mood === 'Hype' ? 'active' : ''}`} onClick={() => filterMood("Hype")}>💪<span>Hype</span></button>
-            <button className={`mood-btn ${mood === 'Happy' ? 'active' : ''}`} onClick={() => filterMood("Happy")}>😄<span>Happy</span></button>
-            <button className={`mood-btn ${mood === 'Sad' ? 'active' : ''}`} onClick={() => filterMood("Sad")}>😢<span>Sad</span></button>
-            <button className={`mood-btn ${mood === 'Competitive' ? 'active' : ''}`} onClick={() => filterMood("Competitive")}>⚡<span>Competitive</span></button>
-            <button className={`mood-btn ${mood === 'Horror' ? 'active' : ''}`} onClick={() => filterMood("Horror")}>😱<span>Horror</span></button>
-            <button className={`mood-btn ${mood === 'Romance' ? 'active' : ''}`} onClick={() => filterMood("Romance")}>💘<span>Romance</span></button>
-            <button className={`mood-btn ${mood === 'Mystery' ? 'active' : ''}`} onClick={() => filterMood("Mystery")}>🔍<span>Mystery</span></button>
-            <button className={`mood-btn ${mood === 'Epic' ? 'active' : ''}`} onClick={() => filterMood("Epic")}>🔥<span>Epic</span></button>
+            <button className={`mood-btn ${mood === 'All' ? 'active' : ''}`} onClick={() => filterMood("All")}><Icon name="grid" size={30} /><span>All</span></button>
+            <button className={`mood-btn ${mood === 'Hype' ? 'active' : ''}`} onClick={() => filterMood("Hype")}><Icon name="zap" size={30} /><span>Hype</span></button>
+            <button className={`mood-btn ${mood === 'Happy' ? 'active' : ''}`} onClick={() => filterMood("Happy")}><Icon name="smile" size={30} /><span>Happy</span></button>
+            <button className={`mood-btn ${mood === 'Sad' ? 'active' : ''}`} onClick={() => filterMood("Sad")}><Icon name="frown" size={30} /><span>Sad</span></button>
+            <button className={`mood-btn ${mood === 'Competitive' ? 'active' : ''}`} onClick={() => filterMood("Competitive")}><Icon name="trophy" size={30} /><span>Competitive</span></button>
+            <button className={`mood-btn ${mood === 'Horror' ? 'active' : ''}`} onClick={() => filterMood("Horror")}><Icon name="alert" size={30} /><span>Horror</span></button>
+            <button className={`mood-btn ${mood === 'Romance' ? 'active' : ''}`} onClick={() => filterMood("Romance")}><Icon name="heart" size={30} /><span>Romance</span></button>
+            <button className={`mood-btn ${mood === 'Mystery' ? 'active' : ''}`} onClick={() => filterMood("Mystery")}><Icon name="help" size={30} /><span>Mystery</span></button>
+            <button className={`mood-btn ${mood === 'Epic' ? 'active' : ''}`} onClick={() => filterMood("Epic")}><Icon name="mountain" size={30} /><span>Epic</span></button>
         </div>
         </div>
 
         {/* Search Bar */}
         <div style={{ display: 'flex', gap: 8, margin: '16px 0' }}>
         <input type='text' placeholder='Search Anime...' value={search} onChange={(e) => setSearch(e.target.value)}/>
-        <button onClick={() => setQuery(search)}>🔎</button>
+        <button onClick={() => setQuery(search)}><Icon name="search" size={16} title="Search" /></button>
         <button onClick={() => { setSearch(""); setQuery(""); }}>Reset</button>
         </div>
 
@@ -124,30 +125,9 @@ export default function Page() {
             <img src={item.coverimage} alt={item.title}/>
             <div className="anime-card-body">
                 <h2>{item.title}</h2>
-                {item.rating >= 9 && <span>🔥 Hot</span>}
+                {item.rating >= 9 && <span><Icon name="zap" size={14} spaced />Hot</span>}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', margin: '8px 0' }}>
         {item.tags.map((tag, index) => {
-            // Map emojis to certain tag categories
-            const emojiMap = {
-            Action: "⚔️",
-            Adventure: "🗺️",
-            Fantasy: "🪄",
-            Shonen: "💥",
-            Comedy: "😂",
-            Romance: "💘",
-            School: "🏫",
-            Isekai: "🌌",
-            Sports: "🏆",
-            Horror: "😱",
-            Mystery: "🔍",
-            SciFi: "🚀",
-            Brotherhood: "🤝",
-            Drama: "🎭",
-            Dark: "🌑"
-            };
-
-            const emoji = emojiMap[tag.tag_name] || "🎬"; // default emoji
-
             return (
             <span key={index} style={{
                 background: '#222',
@@ -163,7 +143,7 @@ export default function Page() {
                 transition: 'transform 0.2s ease',
                 cursor: 'default'
             }}>
-                <span>{emoji}</span> {tag.tag_name}
+                {tag.tag_name}
             </span>
             );
         })}
@@ -200,9 +180,9 @@ export default function Page() {
                 position: 'absolute', top: 12, right: 12,
                 background: 'transparent', color: 'white',
                 fontSize: '1.5rem', border: 'none', cursor: 'pointer'
-            }}>✕</button>
+            }}><Icon name="x" size={22} title="Close" /></button>
             
-            <h2 style={{textAlign: 'center', color: '#ff2d2d', marginBottom: 4}}>🔥 What's Hot Today</h2>
+            <h2 style={{textAlign: 'center', color: '#ff2d2d', marginBottom: 4}}>What's Hot Today</h2>
             <p style={{textAlign: 'center', color: '#ffd700', marginBottom: 24, fontSize: '0.9rem'}}>Trending anime picked just for you</p>
             
             <div style={{display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap'}}>
@@ -218,7 +198,7 @@ export default function Page() {
                     transition: 'transform 0.2s'
                     }}/>
                     <p style={{color: '#ffd700', fontSize: '0.85rem', margin: '8px 0 2px', fontWeight: 'bold'}}>{item.title}</p>
-                    <p style={{color: 'white', fontSize: '0.75rem'}}>⭐ {item.rating}</p>
+                    <p style={{color: 'white', fontSize: '0.75rem'}}><Icon name="star" size={13} fill="currentColor" color="#ffd700" spaced />{item.rating}</p>
                 </a>
                 ))}
             </div>
@@ -228,7 +208,7 @@ export default function Page() {
                 background: '#ff2d2d', color: 'white',
                 border: 'none', padding: '10px 32px',
                 borderRadius: 8, fontSize: '1rem', cursor: 'pointer'
-                }}>Let's Go! 🎌</button>
+                }}>Start Browsing</button>
             </div>
             </div>
         </div>

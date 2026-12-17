@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Icon from '@/components/Icon'
 
 export default function Page() {
   const { id } = useParams();
@@ -72,12 +73,12 @@ export default function Page() {
             <h1>{user.username}</h1>
             <div style={{marginTop: 16, display: 'flex', gap: 8}}>
               {(currentUser?.is_admin === 1 || currentUser?.id === user.id) && (
-              <Link href={`/users/${id}/edit`} style={{padding: '8px 20px', border: '1px solid #ffd700', borderRadius: 6, color: '#ffd700'}}>✏️ Edit</Link>
+              <Link href={`/users/${id}/edit`} style={{padding: '8px 20px', border: '1px solid #ffd700', borderRadius: 6, color: '#ffd700'}}><Icon name="edit" size={15} spaced />Edit</Link>
                 )}
               {(currentUser?.is_admin === 1 || currentUser?.id === user.id) && (
-              <button onClick={onDelete} disabled={deleting} style={{padding: '8px 20px', background: '#ff2d2d', borderRadius: 6, border: 'none', color: 'white'}}>{deleting ? "Deleting..." : "🗑️ Delete"}</button>
+              <button onClick={onDelete} disabled={deleting} style={{padding: '8px 20px', background: '#ff2d2d', borderRadius: 6, border: 'none', color: 'white'}}>{deleting ? "Deleting..." : <><Icon name="trash" size={15} spaced />Delete</>}</button>
                 )}
-            <Link href='/users' style={{padding: '8px 20px', border: '1px solid #555', borderRadius: 6, color: '#aaa'}}>← Back</Link>
+            <Link href='/users' style={{padding: '8px 20px', border: '1px solid #555', borderRadius: 6, color: '#aaa'}}><Icon name="arrow-left" size={14} spaced />Back</Link>
             </div>
         </div>
         </div>
@@ -93,12 +94,12 @@ export default function Page() {
         <div style={{padding: 10}}>
             <a href={`/anime/${fav.anime_id}`} style={{color: '#ffd700', fontWeight: 'bold', fontSize: '0.9rem'}}>{fav.title}</a>
             <p style={{color: '#aaa', fontSize: '0.8rem', marginTop: 4}}>
-            {fav.status === 'plan_to_watch' ? '📌 Plan to Watch' : 
-            fav.status === 'watching' ? '👁️ Watching' :
-            fav.status === 'completed' ? '✅ Completed' : '⏸️ Paused'}
+            {fav.status === 'plan_to_watch' ? <><Icon name="bookmark" size={14} spaced />Plan to Watch</> :
+            fav.status === 'watching' ? <><Icon name="eye" size={14} spaced />Watching</> :
+            fav.status === 'completed' ? <><Icon name="check-circle" size={14} spaced />Completed</> : <><Icon name="pause" size={14} spaced />Paused</>}
             </p>
             {currentUser?.id === user.id && (
-              <button onClick={() => onDeleteFavorite(fav.anime_id)} style={{marginTop: 8, background: 'transparent', border: '1px solid #ff2d2d', borderRadius: 6, padding: '4px 8px', color: '#ff2d2d', cursor: 'pointer', width: '100%'}}>🗑️ Remove</button>
+              <button onClick={() => onDeleteFavorite(fav.anime_id)} style={{marginTop: 8, background: 'transparent', border: '1px solid #ff2d2d', borderRadius: 6, padding: '4px 8px', color: '#ff2d2d', cursor: 'pointer', width: '100%'}}><Icon name="trash" size={14} spaced />Remove</button>
             )}
         </div>
         </div>

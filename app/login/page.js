@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 
 export default function Page() {
   const router = useRouter();
@@ -24,7 +25,7 @@ export default function Page() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setFadeError("❌ Incorrect username or password");
+        setFadeError("Incorrect username or password.");
         setTimeout(() => setFadeError(""), 3000); // fade after 3 seconds
         throw new Error("Login failed");
       }
@@ -87,7 +88,7 @@ export default function Page() {
               fontSize: 16
             }}
           >
-            {showPassword ? "🙈" : "👁️"}
+            {showPassword ? <Icon name="eye-off" size={18} color="#aaa" title="Hide password" /> : <Icon name="eye" size={18} color="#aaa" title="Show password" />}
           </button>
         </div>
 

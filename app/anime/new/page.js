@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Icon from '@/components/Icon'
 
 export default function NewAnimePage() {
   const router = useRouter();
@@ -158,7 +159,7 @@ export default function NewAnimePage() {
         <div style={{display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8}}>
             {form.tags.map((tag, i) => (
             <span key={i} className="tag-pill">
-                {tag} <button type="button" onClick={() => setForm({...form, tags: form.tags.filter((_, idx) => idx !== i)})}>✕</button>
+                {tag} <button type="button" onClick={() => setForm({...form, tags: form.tags.filter((_, idx) => idx !== i)})}><Icon name="x" size={12} title="Remove tag" /></button>
             </span>
             ))}
         </div>
@@ -196,16 +197,16 @@ export default function NewAnimePage() {
             {form.characters.map((c, i) => (
                 <div key={i} style={{background: '#1a1a1a', padding: 8, borderRadius: 8, margin: '8px 0', display: 'flex', justifyContent: 'space-between'}}>
                 <span>{c.name} — {c.role}</span>
-                <button type="button" onClick={() => setForm({...form, characters: form.characters.filter((_, idx) => idx !== i)})}>✕</button>
+                <button type="button" onClick={() => setForm({...form, characters: form.characters.filter((_, idx) => idx !== i)})}><Icon name="x" size={12} title="Remove character" /></button>
                 </div>
             ))}
         </div>
         <div style={{display: 'flex', gap: 12, marginTop: 8}}>
           <button disabled={saving} style={{flex: 1, padding: '12px', background: '#ff2d2d', border: 'none', color: 'white', borderRadius: 8, fontSize: '1rem', cursor: 'pointer'}}>
-            {saving ? "Saving..." : "✨ Create Anime"}
+            {saving ? "Saving..." : "Create Anime"}
           </button>
           <Link href="/anime" style={{flex: 1, padding: '12px', border: '1px solid #555', color: '#aaa', borderRadius: 8, fontSize: '1rem', textAlign: 'center', display: 'block'}}>
-            ← Cancel
+            <Icon name="arrow-left" size={14} spaced />Cancel
           </Link>
         </div>
         </form>

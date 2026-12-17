@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 
 export default function Page() {
   const router = useRouter();
@@ -25,8 +26,8 @@ export default function Page() {
       const data = await res.json();
       if (!res.ok) {
       const msg = data?.error?.includes('Duplicate') 
-        ? '❌ This email is already registered!' 
-        : '❌ Registration failed';
+        ? 'This email is already registered.' 
+        : 'Registration failed.';
       setFadeError(msg);
       setTimeout(() => setFadeError(""), 3000);
       throw new Error(msg);
@@ -93,7 +94,7 @@ export default function Page() {
               fontSize: 16
             }}
           >
-            {showPassword ? "🙈" : "👁️"}
+            {showPassword ? <Icon name="eye-off" size={18} color="#aaa" title="Hide password" /> : <Icon name="eye" size={18} color="#aaa" title="Show password" />}
           </button>
         </div>
 

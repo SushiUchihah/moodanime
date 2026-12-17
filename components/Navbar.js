@@ -7,6 +7,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from "next/navigation";
 import Link from 'next/link'
+import Icon from '@/components/Icon'
 
 export default function Navbar() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -35,7 +36,7 @@ export default function Navbar() {
 
   return (
     <nav>
-      <Link href="/">🎌 MoodAnime</Link>
+      <Link href="/">MoodAnime</Link>
       <Link href="/anime">Browse</Link>
       {currentUser && (
         <Link href="/anime/new">+ Add Anime</Link>
@@ -44,7 +45,7 @@ export default function Navbar() {
         <Link href="/users">Mooders</Link>
       )}
       {currentUser?.is_admin === 1 && (
-        <Link href="/admin">⚙️ Admin</Link>
+        <Link href="/admin"><Icon name="shield" size={16} spaced />Admin</Link>
       )}
       <div style={{marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12}}>
         {currentUser ? (
