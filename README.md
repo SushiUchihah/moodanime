@@ -66,9 +66,10 @@ Live demo: https://moodanime-mu.vercel.app
 | Language | JavaScript |
 | User interface | React |
 | Server | Next.js Route Handlers (REST-style JSON API) |
-| Database | MySQL-compatible; TiDB Cloud in production |
+| Database | TiDB Cloud (MySQL-compatible); any MySQL-compatible database works for local development |
 | Database driver | mysql2 (connection pool, TLS enforced) |
 | Authentication | Signed HttpOnly session cookies; scrypt password hashing (Node.js `crypto`) |
+| Image handling | No file storage; images are referenced by URL |
 | Hosting | Vercel |
 
 ## Project Structure
@@ -146,7 +147,9 @@ All endpoints exchange JSON. Unauthenticated access to a protected endpoint retu
 
 ## Database
 
-The application uses seven tables. The complete definition is in [`database/schema.sql`](database/schema.sql).
+All application data is stored in a TiDB Cloud database, which is MySQL-compatible and accessed through the `mysql2` driver over TLS. The application uses seven tables. The complete definition is in [`database/schema.sql`](database/schema.sql).
+
+Images are not uploaded to the application or stored in the database. Anime cover images (`anime.coverimage`), character images (`characters.image`) and profile pictures (`users.profileimage`) are stored as URLs that point to externally hosted images, and trailers are stored as links in the same way.
 
 | Table | Purpose |
 |---|---|
@@ -225,7 +228,8 @@ The application is deployed on Vercel, with the GitHub repository connected, so 
 - Login attempts are not rate limited.
 - Sessions cannot be revoked server-side before their seven-day expiry. Logging out clears the cookie in the current browser only.
 - The one-reaction-per-user rule is not backed by a database unique constraint, so two simultaneous requests from the same user could in theory create a duplicate row.
-- Anime data, including cover images and trailer links, is entered manually and stored as URLs; there is no integration with an external anime database.
+- Anime data is entered manually; there is no integration with an external anime database.
+- Images and trailers are stored as links to external hosts. The application does not host or back up these files, so an image disappears from the site if its source removes it.
 
 ## Team
 
