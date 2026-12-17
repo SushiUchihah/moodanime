@@ -51,12 +51,14 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ message: "Not found" }, { status: 404 });
     }
     await promisePool.query(
-      `UPDATE users SET username=?, email=?, password_hash=?, profileimage=? WHERE id=?`,
-      [username, email, password_hash, profileimage, id]
+      `UPDATE users SET username=?, email=?, password_hash=IF(?='', password_hash, ?), profileimage=? WHERE id=?`,
+      [username, email, password_hash ?? "", password_hash ?? "", profileimage, id]
     );
 
     const [rows] = await promisePool.query(`SELECT * FROM users WHERE id = ?`, [id]);
-    return NextResponse.json(rows[0]);
+    const updated = { ...rows[0] };
+    delete updated.password_hash;
+    return NextResponse.json(updated);
   } catch (e) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
