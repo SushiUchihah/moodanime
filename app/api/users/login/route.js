@@ -17,7 +17,9 @@ export async function POST(request) {
     if (rows.length === 0) {
       return NextResponse.json({ message: "Invalid credentials" }, { status: 401 });
     }
-    return NextResponse.json(rows[0]);
+    const user = { ...rows[0] };
+    delete user.password_hash;
+    return NextResponse.json(user);
   } catch (e) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
