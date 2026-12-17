@@ -82,7 +82,21 @@ export async function DELETE(request, { params }) {
     if (exists.length === 0) {
       return NextResponse.json({ message: "Not found" }, { status: 404 });
     }
-    await promisePool.query(`DELETE FROM users WHERE id = ?`, [id]);
+    // Foreign keys do not cascade, so dependent rows are removed first, atomically
+    const connection = await promisePool.getConnection();
+    try {
+      await connection.beginTransaction();
+      await connection.query(`DELETE FROM favorites WHERE user_id = ?`, [id]);
+      await connection.query(`DELETE FROM reactions WHERE user_id = ?`, [id]);
+      await connection.query(`DELETE FROM comments WHERE user_id = ?`, [id]);
+      await connection.query(`DELETE FROM users WHERE id = ?`, [id]);
+      await connection.commit();
+    } catch (err) {
+      await connection.rollback();
+      throw err;
+    } finally {
+      connection.release();
+    }
     return NextResponse.json({ ok: true });
   } catch (e) {
     return NextResponse.json({ error: e.message }, { status: 500 });
