@@ -1,8 +1,10 @@
 <div align="center">
 
-# 🎌 MoodAnime
+#  MoodAnime
 
 ### Find anime that matches your soul.
+
+ **Live demo:** [moodanime-mu.vercel.app](https://moodanime-mu.vercel.app)
 
 Tell MoodAnime how you're feeling, and it shows anime that fit your mood.
 
@@ -16,7 +18,7 @@ Tell MoodAnime how you're feeling, and it shows anime that fit your mood.
 
 ---
 
-## 📖 About
+##  About
 
 Choosing what to watch next is hard. **MoodAnime** makes it easier by starting with a simple question: **"How are you feeling today?"**
 
@@ -24,21 +26,21 @@ Pick a mood such as *Hype*, *Sad*, or *Romance*, and the site filters its anime 
 
 ---
 
-## ✨ Features
+##  Features
 
-- 🎭 **Mood-based browsing:** Hype, Happy, Sad, Competitive, Horror, Romance, Mystery, and Epic
-- 🔍 **Search:** find any anime by name
-- 🔥 **What's Hot Today:** a pop-up with trending anime and their ratings
-- 📝 **Personal watch list:** mark anime as *Watching*, *Completed*, *Plan to Watch*, or *Paused*
-- 📺 **Anime detail pages:** rating, synopsis, tags, trailer link, and character profiles
-- 👥 **Community:** find other users on the site ("Mooders") and view their profiles
-- ➕ **Add, edit and delete anime** for logged-in users
-- 🛠️ **Admin area** for managing the site
-- 🔐 **Register and login** with a show/hide password option
+-  **Mood-based browsing:** Hype, Happy, Sad, Competitive, Horror, Romance, Mystery, and Epic
+-  **Search:** find any anime by name
+-  **What's Hot Today:** a pop-up with trending anime and their ratings
+-  **Personal watch list:** mark anime as *Watching*, *Completed*, *Plan to Watch*, or *Paused*
+-  **Anime detail pages:** rating, synopsis, tags, trailer link, and character profiles
+-  **Community:** find other users on the site ("Mooders") and view their profiles
+-  **Add, edit and delete anime** for logged-in users
+-  **Admin area** for managing the site
+-  **Register and login** with a show/hide password option
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
 ### Browse by mood
 Choose how you feel and the list updates. You can also search by name.
@@ -60,7 +62,7 @@ Rating, watch-list buttons, tags, trailer, and characters on one page.
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Area | Technology |
 |------|------------|
@@ -72,20 +74,17 @@ Rating, watch-list buttons, tags, trailer, and characters on one page.
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (version 18 or newer)
+- [Node.js](https://nodejs.org/) 
 - npm, yarn, pnpm, or bun
 
 ### Installation
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
-
-# 2. Go into the project folder
-cd YOUR-REPO-NAME
+git clone https://github.com/SushiUchihah/moodanime.git
+cd moodanime
 
 # 3. Install dependencies
 npm install
@@ -111,15 +110,16 @@ You can start editing the page by modifying `app/page.js`. The page updates auto
 
 ---
 
-## 👥 Team
+##  Team
 
 Built as a university Web Programming project.
 
-- **Your Name** — your role (for example frontend, backend, database)
-- **Teammate Name** — their role
+- **Phone Myat Thar** — backend
+- **Tin Lin Aung** — database
+- **Aung Nyein Min** — frontend
 
 ---
 
-## 📄 License
+##  License
 
 This project was made for educational purposes. Anime titles, posters, and character names belong to their respective owners.
