@@ -1,5 +1,8 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Contributors
 
+- [@SushiUchihah](https://github.com/SushiUchihah) – Creator and lead developer
+- [@tunlina67-wq](https://github.com/tunlina67-wq) – [your role, e.g. UI/UX design, frontend, testing]
 ## Getting Started
 
 First, run the development server:
