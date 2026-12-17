@@ -32,6 +32,7 @@ export async function GET(_request, { params }) {
 
   // Merge users + comments  + reactions + favorites
   const user = { ...rows[0], comments, reactions, favorites };
+  delete user.password_hash;
 
   return NextResponse.json(user); //call back the mearge result
   
