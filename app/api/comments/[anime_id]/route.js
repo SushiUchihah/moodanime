@@ -3,6 +3,7 @@
 // POST - post new comment with user_id and comment_text
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check } from "@/utils/auth";
 
 //get username + comments
 export async function GET(_request, { params }) {
@@ -18,10 +19,13 @@ export async function GET(_request, { params }) {
 }
 
 export async function POST(request, { params }) {
+  const { error, session } = check(request);
+  if (error) return error;
   try {
     const { anime_id } = await params;
     const body = await request.json();
-    const { comment_text, user_id } = body;
+    const { comment_text } = body;
+    const user_id = session.id;
     const promisePool = mysqlPool.promise();
     const [result] = await promisePool.query(
       `INSERT INTO comments (anime_id, user_id, comment_text) VALUES (?, ?, ?)`,

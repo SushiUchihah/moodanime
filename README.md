@@ -110,6 +110,17 @@ You can start editing the page by modifying `app/page.js`. The page updates auto
 
 ---
 
+##  Security
+
+- Passwords are hashed with scrypt. Older plain-text accounts are upgraded automatically the next time they log in.
+- Login sets a signed, HttpOnly session cookie (7 days). The server reads the user id and admin flag from that cookie and never trusts them from the request body.
+- Admin-only routes (approve, reject, edit/delete anime, delete tags/characters) and per-user routes (edit/delete a profile) are checked on the server.
+- Set an `AUTH_SECRET` environment variable (at least 16 random characters) in Vercel and in `.env.local`.
+
+Known limits: the form field is still named `password_hash` (it carries the plain password over HTTPS), there is no login rate limiting, and sessions cannot be revoked before they expire.
+
+---
+
 ##  Team
 
 Built as a university Web Programming project.

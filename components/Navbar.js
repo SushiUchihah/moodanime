@@ -27,6 +27,7 @@ export default function Navbar() {
   }, []);
 
   function onLogout() {
+    fetch("/api/users/logout", { method: "POST" });
     sessionStorage.removeItem("user");
     setCurrentUser(null);
     router.push("/login");

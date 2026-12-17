@@ -18,8 +18,17 @@ export default function AdminPage() {
 
     // Fetch all unapproved anime
     fetch('/api/admin/pending')
-      .then(res => res.json())
-      .then(data => { setPending(data); setLoading(false); });
+      .then(res => res.json().then(data => ({ status: res.status, ok: res.ok, data })))
+      .then(({ status, ok, data }) => {
+        if (status === 401) {
+          sessionStorage.removeItem("user");
+          window.dispatchEvent(new Event("userLogin"));
+          router.push("/login");
+          return;
+        }
+        if (ok) setPending(data);
+        setLoading(false);
+      });
   }, []);
 
   async function onApprove(id) {

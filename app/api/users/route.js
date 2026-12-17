@@ -3,6 +3,7 @@
 // POST - create new user (register)
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check, hashPassword } from "@/utils/auth";
 
 /*CREATE TABLE users (
   id INT PRIMARY KEY AUTO_INCREMENT,
@@ -13,6 +14,8 @@ import { mysqlPool } from "@/utils/db";
 );*/
 
 export async function GET(req) {
+  const { error, session } = check(req);
+  if (error) return error;
   const { search } = Object.fromEntries(new URL(req.url).searchParams);
   const promisePool = mysqlPool.promise();
   let sql = "SELECT * FROM users";
@@ -20,8 +23,8 @@ export async function GET(req) {
 
 
   if (search) {
-    sql += " WHERE username LIKE ? OR email LIKE ?";       // This is to search base on username and email of the table
-    params = [`%${search}%`, `%${search}%`];
+    sql += " WHERE username LIKE ?";
+    params = [`%${search}%`];
   }
   
   const [usersRows] = await promisePool.query(sql, params);   // Fetch user
@@ -33,6 +36,7 @@ export async function GET(req) {
     const reactionsOfUsers = reactsRows.filter(reactions => reactions.user_id === user.id);
     const safeUser = { ...user };
     delete safeUser.password_hash;
+    if (session.is_admin !== 1 && session.id !== user.id) delete safeUser.email;
     return { ...safeUser, comments: commentsOfUsers, reactions: reactionsOfUsers };
   });
   return NextResponse.json(result);
@@ -42,10 +46,13 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const { username, email, password_hash } = body;
+    if (!username || !email || !password_hash) {
+      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+    }
     const promisePool = mysqlPool.promise();
     const [result] = await promisePool.query(
       `INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)`,
-      [username, email, password_hash]
+      [username, email, hashPassword(String(password_hash))]
     );
     const [rows] = await promisePool.query(
       `SELECT * FROM users WHERE id = ?`, [result.insertId]

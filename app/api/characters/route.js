@@ -2,10 +2,13 @@
 // POST - add a new character to an anime
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check } from "@/utils/auth";
 
 //POST/api/characters
 
 export async function POST(request) {
+  const { error } = check(request);
+  if (error) return error;
     try {
         const body = await request.json();
         //return NextResponse.json(body);

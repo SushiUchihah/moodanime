@@ -4,9 +4,12 @@
 // DELETE - delete user
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check, hashPassword } from "@/utils/auth";
 
 //GET/api/user
-export async function GET(_request, { params }) {
+export async function GET(request, { params }) {
+  const { error, session } = check(request);
+  if (error) return error;
   const { id } = await params;
   const promisePool = mysqlPool.promise();
 
@@ -33,6 +36,7 @@ export async function GET(_request, { params }) {
   // Merge users + comments  + reactions + favorites
   const user = { ...rows[0], comments, reactions, favorites };
   delete user.password_hash;
+  if (session.is_admin !== 1 && session.id !== Number(id)) delete user.email;
 
   return NextResponse.json(user); //call back the mearge result
   
@@ -42,6 +46,8 @@ export async function GET(_request, { params }) {
 export async function PUT(request, { params }) {
   try {
     const { id } = await params;
+    const { error } = check(request, { userId: id });
+    if (error) return error;
     const body = await request.json();
     const { username, email, password_hash, profileimage } = body;
 
@@ -50,9 +56,10 @@ export async function PUT(request, { params }) {
     if (exists.length === 0) {
       return NextResponse.json({ message: "Not found" }, { status: 404 });
     }
+    const newHash = password_hash ? hashPassword(String(password_hash)) : "";
     await promisePool.query(
       `UPDATE users SET username=?, email=?, password_hash=IF(?='', password_hash, ?), profileimage=? WHERE id=?`,
-      [username, email, password_hash ?? "", password_hash ?? "", profileimage, id]
+      [username, email, newHash, newHash, profileimage, id]
     );
 
     const [rows] = await promisePool.query(`SELECT * FROM users WHERE id = ?`, [id]);
@@ -64,9 +71,11 @@ export async function PUT(request, { params }) {
   }
 }
 //Delete
-export async function DELETE(_request, { params }) {
+export async function DELETE(request, { params }) {
   try {
     const { id } = await params;
+    const { error } = check(request, { userId: id });
+    if (error) return error;
     const promisePool = mysqlPool.promise();
 
     const [exists] = await promisePool.query(`SELECT id FROM users WHERE id = ?`, [id]);

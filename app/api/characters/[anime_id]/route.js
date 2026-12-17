@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check } from "@/utils/auth";
 
-export async function DELETE(_request, { params }) {
+export async function DELETE(request, { params }) {
+  const { error } = check(request, { admin: true });
+  if (error) return error;
   try {
     const { anime_id } = await params;
     const promisePool = mysqlPool.promise();

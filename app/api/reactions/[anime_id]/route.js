@@ -3,6 +3,7 @@
 // POST - add new reaction from logged in user
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check } from "@/utils/auth";
 
 export async function GET(_request, { params }) {
   const { anime_id } =await params;
@@ -20,10 +21,13 @@ export async function GET(_request, { params }) {
 }
 
 export async function POST(request, { params }) {
+  const { error, session } = check(request);
+  if (error) return error;
   try {
     const { anime_id } =await params;
     const body = await request.json();
-    const { reaction_type, user_id } = body;
+    const { reaction_type } = body;
+    const user_id = session.id;
     const promisePool = mysqlPool.promise();
 
     // Check first
@@ -57,10 +61,11 @@ export async function POST(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
+  const { error, session } = check(request);
+  if (error) return error;
   try {
     const { anime_id } = await params;
-    const body = await request.json();
-    const { user_id } = body;
+    const user_id = session.id;
     const promisePool = mysqlPool.promise();
     await promisePool.query(
       `DELETE FROM reactions WHERE anime_id = ? AND user_id = ?`,

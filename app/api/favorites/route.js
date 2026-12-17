@@ -3,11 +3,15 @@
 // DELETE - remove anime from watchlist
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check } from "@/utils/auth";
 
 export async function POST(request) {
+  const { error, session } = check(request);
+  if (error) return error;
   try {
     const body = await request.json();
-    const { anime_id, user_id, status } = body;
+    const { anime_id, status } = body;
+    const user_id = session.id;
     const promisePool = mysqlPool.promise();
     
     const [existing] = await promisePool.query(
@@ -32,9 +36,12 @@ export async function POST(request) {
   }
 }
 export async function DELETE(request) {
+  const { error, session } = check(request);
+  if (error) return error;
   try {
     const body = await request.json();
-    const { anime_id, user_id } = body;
+    const { anime_id } = body;
+    const user_id = session.id;
     const promisePool = mysqlPool.promise();
     await promisePool.query(
       `DELETE FROM favorites WHERE anime_id = ? AND user_id = ?`,

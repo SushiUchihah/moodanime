@@ -4,6 +4,7 @@
 // DELETE - delete anime
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check } from "@/utils/auth";
 
 //GET/api/anime
 export async function GET(_request, { params }) {
@@ -30,37 +31,11 @@ export async function GET(_request, { params }) {
   
 }
 
-//POST/api/anime ->Create
-export async function POST(request) {
-    try {
-        const body = await request.json();
-        //return NextResponse.json(body);
-        const{title, synopsis, coverimage, rating, trailer} = body;
-
-        const promisePool = mysqlPool.promise();
-        const [result] = await promisePool.query(
-            `INSERT INTO anime (title, synopsis, coverimage, rating, trailer)
-            VALUES (?,?,?,?,?)`,
-            [title, synopsis, coverimage, rating, trailer]
-        )
-
-        const [rows] = await promisePool.query(
-          `SELECT * FROM anime WHERE id = ?`,
-          [result.insertId]
-        )
-        return NextResponse.json(rows[0], { status: 201 })
-    }   catch (e) {
-        return NextResponse.json(
-          { error: e.message },
-          { status: 500 }
-        )
-    }
-}
-
-
 export async function PUT(request, { params }) {
   try {
     const { id } = await params;
+    const { error } = check(request, { admin: true });
+    if (error) return error;
     const body = await request.json();
     const { title, coverimage, synopsis, rating, trailer } = body;
 
@@ -81,9 +56,11 @@ export async function PUT(request, { params }) {
   }
 }
 //Delete
-export async function DELETE(_request, { params }) {
+export async function DELETE(request, { params }) {
   try {
     const { id } = await params;
+    const { error } = check(request, { admin: true });
+    if (error) return error;
     const promisePool = mysqlPool.promise();
 
     const [exists] = await promisePool.query(`SELECT id FROM anime WHERE id = ?`, [id]);

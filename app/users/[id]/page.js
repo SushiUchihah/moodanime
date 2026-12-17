@@ -15,6 +15,12 @@ export default function Page() {
   useEffect(() => {
     async function fetchUser() {
       const res = await fetch(`/api/users/${id}`);
+      if (res.status === 401) {
+        sessionStorage.removeItem("user");
+        window.dispatchEvent(new Event("userLogin"));
+        router.push("/login");
+        return;
+      }
       const data = await res.json();
       setUser(data);
       setLoading(false);

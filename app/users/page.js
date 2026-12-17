@@ -25,6 +25,12 @@ export default function Page() {
     async function fetchUsers() {
       try {
         const res = await fetch(url);
+        if (res.status === 401) {
+          sessionStorage.removeItem("user");
+          window.dispatchEvent(new Event("userLogin"));
+          router.push("/login");
+          return;
+        }
         const data = await res.json();
         setUsers(data);
       } catch (err) {

@@ -3,6 +3,7 @@
 // POST - create new anime
 import { NextResponse } from "next/server";
 import { mysqlPool } from "@/utils/db";
+import { check } from "@/utils/auth";
 
 export async function GET(req) {
   const { search } = Object.fromEntries(new URL(req.url).searchParams);
@@ -28,12 +29,14 @@ export async function GET(req) {
 }
 
 export async function POST(request) {
+  const { error, session } = check(request);
+  if (error) return error;
   try {
     const body = await request.json();
     const promisePool = mysqlPool.promise();
-    const { title, coverimage, synopsis, rating, trailer, is_admin } = body;
+    const { title, coverimage, synopsis, rating, trailer } = body;
 
-    const approved = is_admin === 1 ? 1 : 0; // admin gets auto-approved
+    const approved = session.is_admin === 1 ? 1 : 0; // admin gets auto-approved
 
     const [result] = await promisePool.query(
       `INSERT INTO anime (title, coverimage, synopsis, rating, trailer, approved) VALUES (?, ?, ?, ?, ?, ?)`,
