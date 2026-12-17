@@ -31,7 +31,9 @@ export async function GET(req) {
   const result = usersRows.map(user => {   // Merge tags into each anime object
     const commentsOfUsers = commentsRows.filter(comment => comment.user_id === user.id);
     const reactionsOfUsers = reactsRows.filter(reactions => reactions.user_id === user.id);
-    return { ...user, comments: commentsOfUsers, reactions: reactionsOfUsers };
+    const safeUser = { ...user };
+    delete safeUser.password_hash;
+    return { ...safeUser, comments: commentsOfUsers, reactions: reactionsOfUsers };
   });
   return NextResponse.json(result);
 }
@@ -48,7 +50,9 @@ export async function POST(request) {
     const [rows] = await promisePool.query(
       `SELECT * FROM users WHERE id = ?`, [result.insertId]
     );
-    return NextResponse.json(rows[0], { status: 201 });
+    const newUser = { ...rows[0] };
+    delete newUser.password_hash;
+    return NextResponse.json(newUser, { status: 201 });
   } catch (e) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
