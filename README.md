@@ -231,6 +231,25 @@ The application is deployed on Vercel, with the GitHub repository connected, so 
 - Anime data is entered manually; there is no integration with an external anime database.
 - Images and trailers are stored as links to external hosts. The application does not host or back up these files, so an image disappears from the site if its source removes it.
 
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| The app cannot connect to a local MySQL database (certificate or TLS error) | The connection requires TLS with a publicly trusted certificate, and a default local MySQL install uses a self-signed one. Use a free TiDB Cloud cluster for development, or a database with a trusted certificate. |
+| Connection refused or timed out | Check `DB_HOST` and `DB_PORT` in `.env.local`. TiDB Cloud uses port `4000` and MySQL uses `3306`. For TiDB Cloud, also check that your IP address is allowed to connect. |
+| Login fails or the app errors on start | `AUTH_SECRET` must be set and at least 16 characters long. Generate one with the command in [Environment variables](#local-development), then restart `npm run dev`. |
+| Login fails with the correct password | Usernames and emails are case-sensitive (`utf8mb4_bin` collation). Type them exactly as registered. |
+| Search does not find a title | Search is case-sensitive too. Try the exact capitalisation of the title. |
+| A submitted title does not appear | Titles from non-administrators stay pending until an administrator approves them on the admin page. |
+| No access to the admin page | Administrators are set in the database: `UPDATE users SET is_admin = 1 WHERE username = 'your_name';` Log out and log in again afterwards. |
+| A mood shows no titles | A title appears under a mood only when at least one of its tags belongs to that mood. Check the title's tags and that it is approved. |
+| The featured dialog does not appear | It is shown once per browser session, and only when there are approved titles rated 8.5 or higher. |
+| A cover, character or profile image is broken | Images are links to external sites. The source may have removed the image or may block linking from other sites. Replace it with a working image URL. |
+| A changed environment variable has no effect on Vercel | Redeploy the project after changing environment variables in the Vercel settings. |
+| `npm install` or `npm run dev` fails | Check the Node.js version with `node -v`. It must be 20.9 or later. |
+
+
 ## Team
 
 Developed as a team project for a university Web Programming course.
